@@ -73,7 +73,7 @@ class _FavoritePageState extends State<FavoritePage> {
         favoriteProducts = products;
       });
     } catch (e) {
-      print("Erro ao carregar favoritos: $e");
+      debugPrint("Erro ao carregar favoritos: $e");
       setState(() {
         favoriteProducts = [];
 

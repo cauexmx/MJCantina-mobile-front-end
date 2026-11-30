@@ -1,6 +1,3 @@
-import 'package:cantina_senai/data/models/payment/payment_service.dart';
-import 'package:cantina_senai/data/models/services/auth_services.dart';
-import 'package:get/get.dart';
 import 'package:mask_text_input_formatter/mask_text_input_formatter.dart';
 import 'package:cantina_senai/core/configs/theme/app_colors.dart';
 import 'package:cantina_senai/core/configs/theme/app_fonts.dart';
@@ -20,9 +17,9 @@ void addCartao(BuildContext context) {
         filter: {"#": RegExp(r'[0-9]')},
       );
 
-      final PageController _pageController = PageController(viewportFraction: 0.9);
-      final List<TextEditingController> _controllers = List.generate(4, (index) => TextEditingController());
-      final List<FocusNode> _focusNodes = List.generate(4, (index) => FocusNode());
+      final PageController pageController = PageController(viewportFraction: 0.9);
+      final List<TextEditingController> controllers = List.generate(4, (index) => TextEditingController());
+      final List<FocusNode> focusNodes = List.generate(4, (index) => FocusNode());
 
       final List<String> labels = [
         'Número do cartão',
@@ -33,7 +30,6 @@ void addCartao(BuildContext context) {
 
       String nomeCartao = '';
       String numCartao = '';
-      final paymentController = Get.find<PaymentController>();
 
       return StatefulBuilder(
         builder: (context, setState) {
@@ -127,15 +123,15 @@ void addCartao(BuildContext context) {
                       child: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 8.0),
                         child: PageView.builder(
-                          controller: _pageController,
+                          controller: pageController,
                           itemCount: 4,
                           itemBuilder: (context, index) {
                             return Center(
                               child: Padding(
                                 padding: const EdgeInsets.symmetric(horizontal: 4.0),
                                 child: TextFormField(
-                                  controller: _controllers[index],
-                                  focusNode: _focusNodes[index],
+                                  controller: controllers[index],
+                                  focusNode: focusNodes[index],
                                   maxLength: index == 2 ? 5 : (index == 3 ? 4 : 26),
                                   keyboardType: index == 1
                                       ? TextInputType.text
@@ -153,11 +149,11 @@ void addCartao(BuildContext context) {
                                   },
                                   onEditingComplete: () {
                                     if (index < 3) {
-                                      _pageController.nextPage(
+                                      pageController.nextPage(
                                         duration: Duration(milliseconds: 300),
                                         curve: Curves.easeInOut,
                                       );
-                                      FocusScope.of(context).requestFocus(_focusNodes[index + 1]);
+                                      FocusScope.of(context).requestFocus(focusNodes[index + 1]);
                                     }
                                   },
                                   decoration: InputDecoration(
@@ -183,21 +179,21 @@ void addCartao(BuildContext context) {
                       child: ElevatedButton(
                         onPressed: () async {
                           // Validações
-                          if (_controllers[0].text.length != 16) {
+                          if (controllers[0].text.length != 16) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(content: Text('Número do cartão inválido!')),
                             );
                             return;
                           }
 
-                          if (_controllers[2].text.length != 5 || !_controllers[2].text.contains('/')) {
+                          if (controllers[2].text.length != 5 || !controllers[2].text.contains('/')) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(content: Text('Data de validade inválida!')),
                             );
                             return;
                           }
 
-                          if (_controllers[3].text.length != 3) {
+                          if (controllers[3].text.length != 3) {
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(content: Text('CVV inválido!')),
                             );

@@ -1,8 +1,8 @@
 import 'package:cantina_senai/common/widgets/appbar/animated_appbar/animatioappbar.dart';
 import 'package:cantina_senai/common/widgets/base_button/appbutton.dart';
 import 'package:cantina_senai/core/configs/theme/app_fonts.dart';
-import 'package:cantina_senai/presentation/autentica%C3%A7%C3%A3o/login/signin.dart';
-import 'package:cantina_senai/presentation/autentica%C3%A7%C3%A3o/cadastro/signup.dart';
+import 'package:cantina_senai/presentation/autenticacao/login/signin.dart';
+import 'package:cantina_senai/presentation/autenticacao/cadastro/signup.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 

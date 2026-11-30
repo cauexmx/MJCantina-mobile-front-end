@@ -20,7 +20,7 @@ class PerfilbarConfirma extends StatelessWidget implements PreferredSizeWidget {
     return AppBar(
       automaticallyImplyLeading: false,
       scrolledUnderElevation: 8.0,
-      shadowColor: Colors.black.withOpacity(0.25), 
+      shadowColor: Colors.black.withValues(alpha: 0.25), 
       
       flexibleSpace: Stack(
         children: [

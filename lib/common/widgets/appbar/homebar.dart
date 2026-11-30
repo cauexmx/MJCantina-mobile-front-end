@@ -22,8 +22,6 @@ class HomeBar extends StatelessWidget implements PreferredSizeWidget {
     final now = DateTime.now();
     final hour = now.hour;
 
-    var pedido = true;
-
     String greeting;
     if (hour >= 5 && hour < 12) {
       greeting = 'Bom dia!';
@@ -73,9 +71,7 @@ class HomeBar extends StatelessWidget implements PreferredSizeWidget {
                             duration: const Duration(seconds: 1),
                           );
                         },
-                        icon: pedido
-                            ? SvgPicture.asset(AppVectors.pedidosred)
-                            : SvgPicture.asset(AppVectors.pedidos),
+                        icon: SvgPicture.asset(AppVectors.pedidosred),
                       ),
                     ],
                   ),

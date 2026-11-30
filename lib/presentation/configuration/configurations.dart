@@ -1,6 +1,5 @@
 import 'package:cantina_senai/common/widgets/appbar/appbararrow.dart';
 import 'package:cantina_senai/common/widgets/base_button/listbutton.dart';
-import 'package:cantina_senai/common/widgets/modals/deleteuser.dart';
 import 'package:cantina_senai/core/configs/theme/app_colors.dart';
 import 'package:cantina_senai/core/configs/theme/app_fonts.dart';
 import 'package:cantina_senai/core/configs/theme/app_vectors.dart';

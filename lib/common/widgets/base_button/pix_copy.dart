@@ -22,17 +22,17 @@ class CopyPixCodeButton extends StatelessWidget {
           ),
           backgroundColor:  AppColors.white // Cor padrão quando habilitado
         ),
-      onPressed: () {
-        Clipboard.setData(ClipboardData(text: pixCode)).then((_) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(content: Text('Código PIX copiado para a área de transferência')),
-          );
-        });
+      onPressed: () async {
+        await Clipboard.setData(ClipboardData(text: pixCode));
+        if (!context.mounted) return;
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Código PIX copiado para a área de transferência')),
+        );
       },
       child: Row(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          SvgPicture.asset(AppVectors.copy, color: AppColors.black,),
+          SvgPicture.asset(AppVectors.copy, colorFilter: const ColorFilter.mode(AppColors.black, BlendMode.srcIn)),
           SizedBox(width: 16,),
           Text('COPIAR CÓDIGO', style: AppFonts.boldtitle(context),)
         ],

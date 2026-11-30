@@ -3,7 +3,7 @@ import 'package:cantina_senai/common/widgets/module/moduleborder.dart';
 import 'package:cantina_senai/core/configs/theme/app_fonts.dart';
 import 'package:cantina_senai/core/configs/theme/app_colors.dart';
 import 'package:cantina_senai/data/models/services/cart_controller.dart';
-import 'package:cantina_senai/presentation/pagamento/formasPagamento.dart';
+import 'package:cantina_senai/presentation/pagamento/formas_pagamento.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
@@ -148,9 +148,8 @@ class _CartWithState extends State<CartWith> {
                 },
               ),
             ),
-            Container(
+            Padding(
               padding: const EdgeInsets.symmetric(horizontal: 20.0),
-              alignment: Alignment.bottomCenter,
               child: moduleBorder(
                 child: Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,

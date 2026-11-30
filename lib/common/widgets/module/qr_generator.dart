@@ -1,5 +1,4 @@
 import 'package:cantina_senai/core/configs/theme/app_colors.dart';
-import 'package:cantina_senai/core/configs/theme/app_fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 

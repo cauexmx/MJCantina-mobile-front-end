@@ -2,13 +2,13 @@ import 'package:cantina_senai/common/widgets/appbar/waveappbar.dart';
 import 'package:cantina_senai/common/widgets/base_button/pagamentobutton.dart';
 import 'package:cantina_senai/core/configs/theme/app_colors.dart';
 import 'package:cantina_senai/core/configs/theme/app_fonts.dart';
-import 'package:cantina_senai/common/widgets/modals/addCartao.dart';
+import 'package:cantina_senai/common/widgets/modals/addcartao.dart';
 import 'package:cantina_senai/presentation/pagamento/payment.dart';
 import 'package:flutter/material.dart';
 
 class PagamentoPage extends StatefulWidget {
 
-  const PagamentoPage({Key? key,}) : super(key: key);
+  const PagamentoPage({super.key,});
   @override
   State<PagamentoPage> createState() => _PagamentoPageState();
 }
@@ -19,11 +19,6 @@ class _PagamentoPageState extends State<PagamentoPage> {
   final List<String> _cartoesCadastrados = [
     
   ]; // Lista de cartões
-
-  void _adicionarCartao() {
-    // Função para adicionar um novo cartão
-    print("Adicionar novo cartão chamado");
-  }
 
   // Função para alternar a visibilidade do conteúdo ao clicar
   void _toggleSelection(String paymentOption) {
@@ -137,7 +132,7 @@ class _PagamentoPageState extends State<PagamentoPage> {
                           ),
                         ),
                       );
-                    }).toList(),
+                    }),
 
                     // Novo cartão
                     Padding(
@@ -240,7 +235,7 @@ class _PagamentoPageState extends State<PagamentoPage> {
                           ),
                         ),
                       );
-                    }).toList(),
+                    }),
 
                     // Novo cartão
                     Padding(

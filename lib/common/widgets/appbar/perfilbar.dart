@@ -14,7 +14,7 @@ class Perfilbar extends StatelessWidget implements PreferredSizeWidget {
 
     return AppBar(
       scrolledUnderElevation: 8.0,
-      shadowColor: Colors.black.withOpacity(0.25), // Cor da sombra com opacidade
+      shadowColor: Colors.black.withValues(alpha: 0.25), // Cor da sombra com opacidade
       toolbarHeight: 244,
       flexibleSpace: Stack(
         children: [

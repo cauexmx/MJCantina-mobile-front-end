@@ -167,8 +167,9 @@ class _HomePageState extends State<HomePage> {
                                       fit: BoxFit.fill,
                                       loadingBuilder:
                                           (context, child, loadingProgress) {
-                                        if (loadingProgress == null)
+                                        if (loadingProgress == null) {
                                           return child;
+                                        }
                                         return Center(
                                           child: CircularProgressIndicator(
                                             value: loadingProgress
@@ -212,7 +213,7 @@ class _HomePageState extends State<HomePage> {
                                             onPressed: () {
                                               final productId =
                                                   product['id'];
-                                              print(
+                                              debugPrint(
                                                   'ID do produto: $productId');
                                               favoritesController
                                                   .toggleFavorite(productId);

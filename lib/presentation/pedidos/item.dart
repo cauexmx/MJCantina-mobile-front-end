@@ -1,10 +1,12 @@
-import 'package:cantina_senai/common/widgets/base_button/buttonItem.dart';
+import 'package:cantina_senai/common/widgets/base_button/button_item.dart';
 import 'package:cantina_senai/common/widgets/base_button/counter.dart';
 import 'package:cantina_senai/core/configs/theme/app_fonts.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 class ItemPage extends StatelessWidget {
+  const ItemPage({super.key});
+
   @override
   Widget build(BuildContext context) {
     // Recuperar o produto passado como argumento
@@ -68,7 +70,7 @@ class ItemPage extends StatelessWidget {
                         borderRadius: BorderRadius.circular(14),
                         boxShadow: [
                           BoxShadow(
-                            color: Colors.black.withOpacity(0.1),
+                            color: Colors.black.withValues(alpha: 0.1),
                             blurRadius: 10,
                             spreadRadius: 3,
                             offset: Offset(0, 3),

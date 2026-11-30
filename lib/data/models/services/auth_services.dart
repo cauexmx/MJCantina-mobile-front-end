@@ -1,7 +1,7 @@
 import 'package:cantina_senai/common/widgets/bottom_bar/bottombar.dart';
 import 'package:cantina_senai/core/configs/theme/app_colors.dart';
-import 'package:cantina_senai/presentation/autentica%C3%A7%C3%A3o/confirmation/confirmation.dart';
-import 'package:cantina_senai/presentation/autentica%C3%A7%C3%A3o/end_cadaster/endcadaster.dart';
+import 'package:cantina_senai/presentation/autenticacao/confirmation/confirmation.dart';
+import 'package:cantina_senai/presentation/autenticacao/end_cadaster/endcadaster.dart';
 import 'package:cantina_senai/presentation/splash/splashscreen.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -126,13 +126,13 @@ class AuthService extends GetxController {
       await Future.delayed(const Duration(seconds: 1));
       await user.reload();
       user = _auth.currentUser; // Atualiza o usuário
-      print('Email verificado: ${user?.emailVerified}'); 
-      print('verificando...');
+      debugPrint('Email verificado: ${user?.emailVerified}'); 
+      debugPrint('verificando...');
       if (user!.emailVerified) {
         userIsAuthenticated.value = true;
         storeToken();
         _firebaseUser.value = user;
-        print('pronto');
+        debugPrint('pronto');
         break;
       }
     }

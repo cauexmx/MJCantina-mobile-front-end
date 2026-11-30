@@ -1,11 +1,9 @@
 import 'package:cantina_senai/common/widgets/appbar/basicappbar.dart';
 import 'package:cantina_senai/common/widgets/base_button/appbutton.dart';
 import 'package:cantina_senai/common/widgets/inputs/inputfield.dart';
-import 'package:cantina_senai/core/configs/auth_controller/auth_controller.dart';
 import 'package:cantina_senai/core/configs/theme/app_fonts.dart';
 import 'package:cantina_senai/data/models/services/auth_services.dart';
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 
 class ForgetPage extends StatefulWidget {
   const ForgetPage({super.key});
@@ -18,7 +16,6 @@ class _ForgetPageState extends State<ForgetPage> {
 
   final TextEditingController _emailController = TextEditingController();
   final _formKey = GlobalKey<FormState>();
-  final _controller = Get.put(AuthController());
 
   @override
   Widget build(BuildContext context) {

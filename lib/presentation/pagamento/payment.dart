@@ -3,7 +3,6 @@ import 'package:cantina_senai/common/widgets/base_button/appbutton.dart';
 import 'package:cantina_senai/common/widgets/module/moduleborder.dart';
 import 'package:cantina_senai/core/configs/theme/app_colors.dart';
 import 'package:cantina_senai/core/configs/theme/app_fonts.dart';
-import 'package:cantina_senai/core/configs/theme/app_images.dart';
 import 'package:cantina_senai/core/configs/theme/app_vectors.dart';
 import 'package:cantina_senai/data/models/payment/payment_service.dart';
 import 'package:cantina_senai/data/models/services/auth_services.dart';
@@ -13,7 +12,6 @@ import 'package:cantina_senai/presentation/pagamento/finalscreen/pix_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
-import 'package:http/http.dart';
 
 class PaymentPage extends StatefulWidget {
   const PaymentPage({super.key, this.paymentOption});
@@ -100,7 +98,7 @@ class _PaymentPageState extends State<PaymentPage> {
                                     borderRadius: BorderRadius.circular(20),
                                     boxShadow: [
                                       BoxShadow(
-                                        color: Colors.black.withOpacity(0.20),
+                                        color: Colors.black.withValues(alpha: 0.20),
                                         spreadRadius: 1,
                                         blurRadius: 3,
                                         offset: Offset(0, 3),
@@ -155,9 +153,8 @@ class _PaymentPageState extends State<PaymentPage> {
               ),
               Column(
                 children: [
-                  Container(
+                  Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20.0, vertical: 10),
-                    alignment: Alignment.bottomCenter,
                     child: moduleBorder(
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -177,9 +174,8 @@ class _PaymentPageState extends State<PaymentPage> {
                     ),
                   ),
 
-                  Container(
+                  Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 20.0),
-                    alignment: Alignment.bottomCenter,
                     child: moduleBorder(
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,

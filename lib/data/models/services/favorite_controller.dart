@@ -105,7 +105,7 @@ class FavoriteButton extends StatelessWidget {
   final String productId; // ID do produto para determinar se é favoritado
   final FavoritesController favoritesController = Get.find<FavoritesController>();
 
-  FavoriteButton({required this.productId, required VoidCallback onPressed, Key? key}) : super(key: key);
+  FavoriteButton({required this.productId, required VoidCallback onPressed, super.key});
 
   @override
   Widget build(BuildContext context) {

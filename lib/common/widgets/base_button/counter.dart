@@ -16,7 +16,7 @@ class CounterButton extends StatefulWidget {
   });
 
   @override
-  _CounterButtonState createState() => _CounterButtonState();
+  State<CounterButton> createState() => _CounterButtonState();
 }
 
 class _CounterButtonState extends State<CounterButton> {

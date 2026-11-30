@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 
 class ProductService {
@@ -11,7 +12,7 @@ class ProductService {
         ...doc.data() as Map<String, dynamic>,
       }).toList();
     } catch (e) {
-      print('Erro ao buscar produtos: $e');
+      debugPrint('Erro ao buscar produtos: $e');
       return [];
     }
   }
